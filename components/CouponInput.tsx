@@ -79,11 +79,14 @@ export function CouponInput({
         const coupon = data.coupon;
         let computedDiscount = coupon.discountAmount || 0;
         
-        if (coupon.type === 'PERCENTAGE') {
+        if (coupon.serverComputed) {
+          // remise deja calculee par le serveur (plafond et total pris en compte)
+        } else if (coupon.type === 'PERCENTAGE') {
           computedDiscount = Math.round((cartTotal * coupon.value) / 100);
         } else if (coupon.type === 'FIXED_AMOUNT') {
           computedDiscount = coupon.value;
         }
+        if (cartTotal > 0) computedDiscount = Math.min(computedDiscount, cartTotal);
         
         const finalCoupon = { ...coupon, discountAmount: computedDiscount };
         
