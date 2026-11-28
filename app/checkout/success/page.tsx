@@ -253,7 +253,7 @@ function CheckoutSuccessContent() {
               )}
               <div className="flex justify-between pt-3 border-t border-gray-100">
                 <span className="font-semibold text-gray-900">{t("total")}</span>
-                <span className="font-bold text-xl" style={{ color: brandColor }}>{formatPrice(order.total)}</span>
+                <span className="font-bold text-xl" style={{ color: brandColor }}>{formatPrice(order.couponDiscount > 0 ? Math.max(0.5, order.total - order.couponDiscount) : order.total)}</span>
               </div>
             </div>
           </div>

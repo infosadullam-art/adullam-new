@@ -450,7 +450,7 @@ export default function OrderTrackingPage() {
             </div>
             <div className="flex justify-between items-center pt-3 mt-3" style={{ borderTop: "1px solid var(--border)" }}>
               <span className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>{t("total")}</span>
-              <span className="text-sm font-bold" style={{ color: "var(--foreground)" }}>{formatPrice(orderUsd(order, order.total || 0))}</span>
+              <span className="text-sm font-bold" style={{ color: "var(--foreground)" }}>{formatPrice(orderUsd(order, order.couponDiscount > 0 ? Math.max(0.5, (order.total || 0) - order.couponDiscount) : (order.total || 0)))}</span>
             </div>
           </div>
         )}
