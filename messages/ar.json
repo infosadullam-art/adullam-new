@@ -1,5 +1,6 @@
 {
   "orderTracking": {
+    "discount": "خصم ({code})",
     "title": "تتبع الطلب",
     "back": "رجوع",
     "backToOrders": "العودة إلى طلباتي",

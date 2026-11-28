@@ -1,5 +1,6 @@
 {
   "orderTracking": {
+    "discount": "Discount ({code})",
     "title": "Order tracking",
     "back": "Back",
     "backToOrders": "Back to my orders",

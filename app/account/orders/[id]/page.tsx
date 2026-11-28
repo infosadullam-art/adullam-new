@@ -448,6 +448,12 @@ export default function OrderTrackingPage() {
                 </div>
               ))}
             </div>
+            {order.couponDiscount > 0 && (
+              <div className="flex justify-between items-center pt-3 mt-3 text-sm" style={{ borderTop: "1px solid var(--border)" }}>
+                <span style={{ color: "#16a34a" }}>{t("discount", { code: order.couponCode || "" })}</span>
+                <span style={{ color: "#16a34a" }}>- {formatPrice(orderUsd(order, order.couponDiscount))}</span>
+              </div>
+            )}
             <div className="flex justify-between items-center pt-3 mt-3" style={{ borderTop: "1px solid var(--border)" }}>
               <span className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>{t("total")}</span>
               <span className="text-sm font-bold" style={{ color: "var(--foreground)" }}>{formatPrice(orderUsd(order, order.couponDiscount > 0 ? Math.max(0.5, (order.total || 0) - order.couponDiscount) : (order.total || 0)))}</span>
