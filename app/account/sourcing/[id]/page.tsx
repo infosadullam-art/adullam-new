@@ -9,6 +9,7 @@ import MobileNav from "@/components/mobile-nav"
 import { Footer } from "@/components/footer"
 import { useAuth } from "@/lib/admin/auth-context"
 import { useApi } from "@/hooks/useApi"
+import { SourcingThread } from "@/components/sourcing-thread"
 
 const STATUS: Record<string, string> = {
   PENDING: "En attente",
@@ -100,6 +101,7 @@ export default function MySourcingRequestPage() {
                 <p style={{ marginTop: 8, fontSize: 14, color: "var(--muted-foreground)" }}>Votre demande est en cours de traitement. Vous serez prévenu dès la réponse.</p>
               )}
             </div>
+            <SourcingThread requestId={String(data.id || id)} />
           </>
         )}
       </main>
