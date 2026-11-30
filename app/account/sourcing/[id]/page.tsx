@@ -12,13 +12,13 @@ import { useApi } from "@/hooks/useApi"
 
 const STATUS: Record<string, string> = {
   PENDING: "En attente",
-  IN_REVIEW: "En cours d'Ã©tude",
-  QUOTED: "Devis reÃ§u",
-  RESPONDED: "RÃ©ponse reÃ§ue",
-  COMMANDE: "CommandÃ©",
-  STOCK_BAS: "Stock limitÃ©",
-  CLOSED: "ClÃ´turÃ©e",
-  ARCHIVED: "ArchivÃ©e",
+  IN_REVIEW: "En cours d'étude",
+  QUOTED: "Devis reçu",
+  RESPONDED: "Réponse reçue",
+  COMMANDE: "Commandé",
+  STOCK_BAS: "Stock limité",
+  CLOSED: "Clôturée",
+  ARCHIVED: "Archivée",
 }
 
 function dateOf(iso?: string) {
@@ -64,7 +64,7 @@ export default function MySourcingRequestPage() {
         <h1 style={{ fontSize: 24, fontWeight: 700, color: "var(--foreground)", marginBottom: 16 }}>Ma demande</h1>
 
         {authLoading || loading ? (
-          <p style={{ color: "var(--muted-foreground)" }}>Chargementâ€¦</p>
+          <p style={{ color: "var(--muted-foreground)" }}>Chargement…</p>
         ) : !user ? (
           <div style={card}>
             <p style={{ color: "var(--foreground)", fontWeight: 600 }}>Connectez-vous pour voir votre demande.</p>
@@ -73,7 +73,7 @@ export default function MySourcingRequestPage() {
         ) : error || !data ? (
           <div style={card}>
             <p style={{ color: "var(--foreground)", fontWeight: 600 }}>Impossible de charger cette demande.</p>
-            <p style={{ color: "var(--muted-foreground)", marginTop: 6, fontSize: 14 }}>VÃ©rifiez que vous Ãªtes connectÃ© avec le compte qui a envoyÃ© la demande.</p>
+            <p style={{ color: "var(--muted-foreground)", marginTop: 6, fontSize: 14 }}>Vérifiez que vous êtes connecté avec le compte qui a envoyé la demande.</p>
           </div>
         ) : (
           <>
@@ -85,19 +85,19 @@ export default function MySourcingRequestPage() {
                   {STATUS[data.status] ?? data.status}
                 </span>
               ) : null}
-              {data.quantity ? <p style={{ marginTop: 12, fontSize: 14, color: "var(--muted-foreground)" }}>QuantitÃ© : {String(data.quantity)} {data.quantityUnit || ""}</p> : null}
-              {data.createdAt ? <p style={{ marginTop: 4, fontSize: 14, color: "var(--muted-foreground)" }}>EnvoyÃ©e le {dateOf(data.createdAt)}</p> : null}
+              {data.quantity ? <p style={{ marginTop: 12, fontSize: 14, color: "var(--muted-foreground)" }}>Quantité : {String(data.quantity)} {data.quantityUnit || ""}</p> : null}
+              {data.createdAt ? <p style={{ marginTop: 4, fontSize: 14, color: "var(--muted-foreground)" }}>Envoyée le {dateOf(data.createdAt)}</p> : null}
             </div>
 
             <div style={{ ...card, marginTop: 16 }}>
-              <div style={{ fontSize: 16, fontWeight: 700, color: "var(--foreground)" }}>RÃ©ponse de l'Ã©quipe Adullam</div>
+              <div style={{ fontSize: 16, fontWeight: 700, color: "var(--foreground)" }}>Réponse de l'équipe Adullam</div>
               {data.response ? (
                 <>
                   {data.respondedAt ? <div style={{ fontSize: 12, color: "var(--muted-foreground)", marginTop: 2 }}>{dateOf(data.respondedAt)}</div> : null}
                   <div style={{ marginTop: 12, fontSize: 15, lineHeight: 1.65, whiteSpace: "pre-wrap", color: "var(--foreground)" }}>{String(data.response)}</div>
                 </>
               ) : (
-                <p style={{ marginTop: 8, fontSize: 14, color: "var(--muted-foreground)" }}>Votre demande est en cours de traitement. Vous serez prÃ©venu dÃ¨s la rÃ©ponse.</p>
+                <p style={{ marginTop: 8, fontSize: 14, color: "var(--muted-foreground)" }}>Votre demande est en cours de traitement. Vous serez prévenu dès la réponse.</p>
               )}
             </div>
           </>
