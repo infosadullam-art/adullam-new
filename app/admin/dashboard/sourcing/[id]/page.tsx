@@ -42,6 +42,7 @@ import { useAuth } from "@/lib/admin/auth-context"
 import { format } from "date-fns"
 import { fr } from "date-fns/locale"
 import { Textarea } from "@/components/ui/textarea"
+import { SourcingDiscussion } from "@/components/admin/sourcing-discussion"
 import {
   Dialog,
   DialogContent,
@@ -632,6 +633,8 @@ export default function SourcingDetailPage({ params }: PageProps) {
             </CardContent>
           </Card>
         )}
+        {/* Discussion avec le client */}
+        <SourcingDiscussion requestId={request.id} />
       </div>
 
       {/* ✅ Dialogue pour envoyer un devis */}
