@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/lib/admin/auth-context"
+import { useApi } from "@/hooks/useApi"
 import { useTheme } from "@/components/theme-provider"
 import { useLocale } from "@/context/LocaleProvider"
 import { useTranslations } from "next-intl"
@@ -17,6 +18,7 @@ export default function ContactPage() {
   const t = useTranslations("contact")
   const router = useRouter()
   const { user } = useAuth()
+  const { fetchWithAuth } = useApi()
   const { theme } = useTheme()
   const { country } = useLocale()
   const isDark = theme === "dark"
@@ -95,6 +97,9 @@ export default function ContactPage() {
     setFormData(prev => ({ ...prev, [name]: value }))
   }
 
+  // Connecte : on envoie la connexion pour que la conversation soit liee au compte ; anonyme : envoi inchange
+  const postContact = (init: RequestInit) => user ? fetchWithAuth("/api/contact", init) : fetch("https://api.adullamarket.com/api/contact", init)
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
@@ -106,7 +111,7 @@ export default function ContactPage() {
     setIsSubmitting(true)
     
     try {
-      const response = await fetch("https://api.adullamarket.com/api/contact", {
+      const response = await postContact({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
