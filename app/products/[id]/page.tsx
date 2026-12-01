@@ -1512,6 +1512,48 @@ export default function ProductPage() {
   }
 
   // ============================================================
+  // PRIX PAR VARIANTE
+  // Chaque modele ou variante peut avoir son propre prix (champ price de la variante).
+  // Sans prix de variante valide, on retombe sur le prix du produit.
+  // ============================================================
+  const getVariantPrice = (selected: Record<string, string>): number => {
+    const fallback = Number(product?.price) || 0
+    const variants: any[] = product?.variants || []
+    const norm = (value: unknown) => String(value).toLowerCase().trim()
+    const match = variants.find((variant) => {
+      const attrs = variant?.attributes
+      if (!attrs || typeof attrs !== "object") return false
+      return Object.entries(selected).every(([key, value]) =>
+        Object.entries(attrs).some(([attrKey, attrValue]) => norm(attrKey) === norm(key) && String(attrValue) === String(value))
+      )
+    })
+    const price = Number(match?.price)
+    return price > 0 ? price : fallback
+  }
+
+  // Lignes choisies par le client : [prix unitaire, quantite]
+  const getSelectedLines = (): Array<[number, number]> => {
+    const lines: Array<[number, number]> = []
+    if (!product?.variants || product.variants.length === 0) {
+      lines.push([Number(product?.price) || 0, simpleQuantity])
+    } else if (Object.keys(simpleVariantQuantities).length > 0) {
+      Object.entries(simpleVariantQuantities).forEach(([value, qty]) => {
+        if (qty > 0) lines.push([getVariantPrice({ [simpleVariantType]: value }), qty])
+      })
+    } else {
+      const [primaryKey, secondaryKey] = Object.keys(attributeGroups)
+      Object.entries(complexSelections).forEach(([primaryValue, secondarySelections]) => {
+        Object.entries(secondarySelections).forEach(([secondaryValue, qty]) => {
+          if (qty > 0) {
+            lines.push([getVariantPrice({ [primaryKey]: primaryValue, [secondaryKey]: secondaryValue }), qty])
+          }
+        })
+      })
+    }
+    return lines
+  }
+
+  // ============================================================
   // CALCULER LE TOTAL GÉNÉRAL
   // ============================================================
   const getGrandTotal = (): number => {
@@ -1585,7 +1627,7 @@ export default function ProductPage() {
           itemsToAdd.push({
             id: product.id,
             name: `${product.title} - ${primaryAttrName} ${value}`,
-            price: product.price,
+            price: getVariantPrice({ [simpleVariantType]: value }),
             quantity: qty,
             shippingMode: selectedShipping,
             weight: product.weight,
@@ -1604,7 +1646,10 @@ export default function ProductPage() {
             itemsToAdd.push({
               id: product.id,
               name: `${product.title} - ${primaryAttrName} ${primaryValue}, ${secondaryAttrName} ${secondaryValue}`,
-              price: product.price,
+              price: getVariantPrice({
+                [Object.keys(attributeGroups)[0]]: primaryValue,
+                [Object.keys(attributeGroups)[1]]: secondaryValue,
+              }),
               quantity: qty,
               shippingMode: selectedShipping,
               weight: product.weight,
@@ -1797,8 +1842,15 @@ export default function ProductPage() {
   const safeImages = images.length > 0 ? images : ["/placeholder.svg"]
   const productName = product.title || product.name || t("productFallback")
 
-  const currentPrice = product.price || 0
   const grandTotal = getGrandTotal()
+  const selectedLines = getSelectedLines()
+  const selectedUnits = selectedLines.reduce((sum, [, qty]) => sum + qty, 0)
+  const selectedAmount = selectedLines.reduce((sum, [price, qty]) => sum + price * qty, 0)
+  const variantPrices: number[] = (product.variants || []).map((variant: any) => Number(variant?.price)).filter((price: number) => price > 0)
+  const minVariantPrice = variantPrices.length > 0 ? Math.min(...variantPrices) : 0
+  // Prix unitaire affiche : moyenne ponderee des modeles choisis ; sans selection, le prix le plus bas
+  const currentPrice =
+    selectedUnits > 0 ? selectedAmount / selectedUnits : minVariantPrice > 0 ? minVariantPrice : product.price || 0
   const hasVariants = product.variants && product.variants.length > 0
   const hasSimpleVariants = Object.keys(simpleVariantQuantities).length > 0
   const hasComplexVariants = Object.keys(complexSelections).length > 0
@@ -3038,7 +3090,7 @@ export default function ProductPage() {
                       {t("directFactoryPrice")}
                     </span>
                     <span className="text-muted-foreground">
-                      {t("priceIn", { currency: getCurrencySymbol(), usd: Number(product.price).toFixed(2) })}
+                      {t("priceIn", { currency: getCurrencySymbol(), usd: Number(currentPrice).toFixed(2) })}
                     </span>
                   </div>
 
