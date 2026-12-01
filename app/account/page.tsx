@@ -95,6 +95,14 @@ function ShoppingBag({ className, style }: IconProps) {
   )
 }
 
+function MessageSquare({ className, style }: IconProps) {
+  return (
+    <svg className={className} style={style} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
+  )
+}
+
 function HelpCircle({ className, style }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} style={style}>
@@ -1192,6 +1200,7 @@ export default function AccountPage() {
                 { id: "addresses", label: t("tabAddresses"), icon: MapPin, count: addresses.length },
                 { id: "security", label: t("tabSecurity"), icon: Shield },
                 { id: "help", label: t("tabHelp"), icon: HelpCircle },
+                { id: "messages", label: "Messages", icon: MessageSquare, href: "/account/messages" },
               ].map((item) => {
                 const Icon = item.icon
                 const isActive = activeTab === item.id
@@ -1199,7 +1208,7 @@ export default function AccountPage() {
                 return (
                   <button
                     key={item.id}
-                    onClick={() => setActiveTab(item.id)}
+                    onClick={() => (item.href ? (window.location.href = item.href) : setActiveTab(item.id))}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs whitespace-nowrap transition-all ${
                       isActive
                         ? "text-white"
