@@ -660,6 +660,64 @@ export default function EcomConnectPage() {
           </div>
         </section>
 
+        {/* ═══════════════ SECTION 3 — CE QUE VOUS APPRENDREZ ═══════════════ */}
+        <section className="py-14 lg:py-16 bg-surface">
+          <div className="max-w-xl mx-auto px-5">
+            <h2 className="anim-fade-up text-xl lg:text-2xl font-extrabold text-foreground text-center mb-9">
+              What you will discover in this webinar
+            </h2>
+            <ul className="space-y-4">
+              {APPRENTISSAGES.map((item, i) => (
+                <li key={item} className="ec-check anim-fade-up flex items-start gap-3" style={{ animationDelay: `${i * 80}ms` }}>
+                  <span className="ec-check-badge flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-accent mt-0.5">
+                    <IconCheck className="w-3 h-3 text-white" />
+                  </span>
+                  <p className="text-sm lg:text-base text-foreground leading-relaxed">{item}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ═══════════════ PREUVES DE LIVRAISON — carrousel horizontal ═══════════════ */}
+        <section className="py-14 lg:py-16 bg-background">
+          <div className="max-w-3xl mx-auto px-5">
+            <h2 className="anim-fade-up text-xl lg:text-2xl font-extrabold text-foreground text-center mb-2">
+              They have already received their parcel
+            </h2>
+            <p className="anim-fade-up text-sm text-muted-foreground text-center mb-9">
+              Real photos of orders delivered via Adullam
+            </p>
+          </div>
+
+          {/* Défilement automatique infini — pause au survol */}
+          <div className="anim-fade-in ec-marquee-viewport hide-scrollbar">
+            <div className="ec-marquee-track">
+              {MARQUEE_GROUPS.map((g) => (
+                <div className="ec-marquee-group" key={g} aria-hidden={g === 1}>
+                  {DELIVERY_PROOFS.map((src, i) => (
+                    <div
+                      key={`${g}-${src}`}
+                      className="ec-marquee-card flex-shrink-0 w-[200px] rounded-xl overflow-hidden shadow-xs bg-background"
+                    >
+                      <div className="relative w-full aspect-square">
+                        <Image
+                          src={src}
+                          alt={g === 0 ? `Proof of delivery ${i + 1}` : ""}
+                          fill
+                          className="object-cover"
+                          sizes="200px"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </section>
+
         {/* ═══════════════ SECTION 1 — POURQUOI ADULLAM ═══════════════ */}
         <section className="py-14 lg:py-16 bg-surface">
           <div className="max-w-3xl mx-auto px-5">
@@ -778,25 +836,6 @@ export default function EcomConnectPage() {
           </div>
         </section>
 
-        {/* ═══════════════ SECTION 3 — CE QUE VOUS APPRENDREZ ═══════════════ */}
-        <section className="py-14 lg:py-16 bg-surface">
-          <div className="max-w-xl mx-auto px-5">
-            <h2 className="anim-fade-up text-xl lg:text-2xl font-extrabold text-foreground text-center mb-9">
-              What you will discover in this webinar
-            </h2>
-            <ul className="space-y-4">
-              {APPRENTISSAGES.map((item, i) => (
-                <li key={item} className="ec-check anim-fade-up flex items-start gap-3" style={{ animationDelay: `${i * 80}ms` }}>
-                  <span className="ec-check-badge flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-accent mt-0.5">
-                    <IconCheck className="w-3 h-3 text-white" />
-                  </span>
-                  <p className="text-sm lg:text-base text-foreground leading-relaxed">{item}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         {/* ═══════════════ SECTION 4 — LES GARANTIES ═══════════════ */}
         <section className="py-14 lg:py-16 bg-brand">
           <div className="max-w-3xl mx-auto px-5">
@@ -820,45 +859,6 @@ export default function EcomConnectPage() {
               ))}
             </div>
           </div>
-        </section>
-
-        {/* ═══════════════ PREUVES DE LIVRAISON — carrousel horizontal ═══════════════ */}
-        <section className="py-14 lg:py-16 bg-surface">
-          <div className="max-w-3xl mx-auto px-5">
-            <h2 className="anim-fade-up text-xl lg:text-2xl font-extrabold text-foreground text-center mb-2">
-              They have already received their parcel
-            </h2>
-            <p className="anim-fade-up text-sm text-muted-foreground text-center mb-9">
-              Real photos of orders delivered via Adullam
-            </p>
-          </div>
-
-          {/* Défilement automatique infini — pause au survol */}
-          <div className="anim-fade-in ec-marquee-viewport hide-scrollbar">
-            <div className="ec-marquee-track">
-              {MARQUEE_GROUPS.map((g) => (
-                <div className="ec-marquee-group" key={g} aria-hidden={g === 1}>
-                  {DELIVERY_PROOFS.map((src, i) => (
-                    <div
-                      key={`${g}-${src}`}
-                      className="ec-marquee-card flex-shrink-0 w-[200px] rounded-xl overflow-hidden shadow-xs bg-background"
-                    >
-                      <div className="relative w-full aspect-square">
-                        <Image
-                          src={src}
-                          alt={g === 0 ? `Proof of delivery ${i + 1}` : ""}
-                          fill
-                          className="object-cover"
-                          sizes="200px"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-
         </section>
 
         {/* ═══════════════ SECTION 6 — À QUI S'ADRESSE CE WEBINAIRE ═══════════════ */}
