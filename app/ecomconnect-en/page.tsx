@@ -660,6 +660,25 @@ export default function EcomConnectPage() {
           </div>
         </section>
 
+        {/* ═══════════════ SECTION 6 — À QUI S'ADRESSE CE WEBINAIRE ═══════════════ */}
+        <section className="py-14 lg:py-16 bg-background">
+          <div className="max-w-3xl mx-auto px-5">
+            <h2 className="anim-fade-up text-xl lg:text-2xl font-extrabold text-foreground text-center mb-9">
+              This webinar is for you if...
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
+              {PROFILS.map(({ icon: Icon, texte }, i) => (
+                <div key={texte} className="ec-tile anim-fade-up flex flex-col items-center text-center gap-3" style={{ animationDelay: `${i * 80}ms` }}>
+                  <div className="ec-tile-icon flex items-center justify-center w-14 h-14 rounded-xl bg-accent-light">
+                    <Icon className="w-6 h-6 text-accent" />
+                  </div>
+                  <p className="ec-tile-label text-xs sm:text-sm font-semibold text-foreground leading-snug">{texte}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ═══════════════ SECTION 3 — CE QUE VOUS APPRENDREZ ═══════════════ */}
         <section className="py-14 lg:py-16 bg-surface">
           <div className="max-w-xl mx-auto px-5">
@@ -855,25 +874,6 @@ export default function EcomConnectPage() {
                   </div>
                   <p className="text-sm font-bold text-white mb-2">{titre}</p>
                   <p className="text-xs text-white/70 leading-relaxed">{texte}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════ SECTION 6 — À QUI S'ADRESSE CE WEBINAIRE ═══════════════ */}
-        <section className="py-14 lg:py-16 bg-background">
-          <div className="max-w-3xl mx-auto px-5">
-            <h2 className="anim-fade-up text-xl lg:text-2xl font-extrabold text-foreground text-center mb-9">
-              This webinar is for you if...
-            </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
-              {PROFILS.map(({ icon: Icon, texte }, i) => (
-                <div key={texte} className="ec-tile anim-fade-up flex flex-col items-center text-center gap-3" style={{ animationDelay: `${i * 80}ms` }}>
-                  <div className="ec-tile-icon flex items-center justify-center w-14 h-14 rounded-xl bg-accent-light">
-                    <Icon className="w-6 h-6 text-accent" />
-                  </div>
-                  <p className="ec-tile-label text-xs sm:text-sm font-semibold text-foreground leading-snug">{texte}</p>
                 </div>
               ))}
             </div>
