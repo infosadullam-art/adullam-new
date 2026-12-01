@@ -1851,6 +1851,7 @@ export default function ProductPage() {
   // Prix unitaire affiche : moyenne ponderee des modeles choisis ; sans selection, le prix le plus bas
   const currentPrice =
     selectedUnits > 0 ? selectedAmount / selectedUnits : minVariantPrice > 0 ? minVariantPrice : product.price || 0
+  const hasPriceSpread = variantPrices.length > 1 && Math.max(...variantPrices) - Math.min(...variantPrices) > 1e-9
   const hasVariants = product.variants && product.variants.length > 0
   const hasSimpleVariants = Object.keys(simpleVariantQuantities).length > 0
   const hasComplexVariants = Object.keys(complexSelections).length > 0
@@ -2067,6 +2068,11 @@ export default function ProductPage() {
                                   </div>
                                 ) : (
                                   value
+                                )}
+                                {hasPriceSpread && (
+                                  <span className="ms-1 opacity-75 font-normal">
+                                    {formatPrice(getVariantPrice({ [simpleVariantType]: value }))}
+                                  </span>
                                 )}
                                 {qty > 0 && (
                                   <span
@@ -2931,6 +2937,11 @@ export default function ProductPage() {
                                     </div>
                                   )}
                                   {value}
+                                  {hasPriceSpread && (
+                                    <span className="ms-1 opacity-75 font-normal">
+                                      {formatPrice(getVariantPrice({ [simpleVariantType]: value }))}
+                                    </span>
+                                  )}
                                   {qty > 0 && (
                                     <span
                                       className="ms-1 text-xs px-1.5 py-0.5 rounded-md border"
@@ -3713,6 +3724,11 @@ export default function ProductPage() {
                   <h3 className="text-base font-semibold text-foreground">
                     {primaryAttrName} {selectedSimpleValue}
                   </h3>
+                  {hasPriceSpread && (
+                    <p className="text-sm font-semibold" style={{ color: brandColor }}>
+                      {formatPrice(getVariantPrice({ [simpleVariantType]: selectedSimpleValue }))}
+                    </p>
+                  )}
                   <p className="text-xs text-muted-foreground">{t("selectQuantity")}</p>
                 </div>
               </div>
