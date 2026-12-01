@@ -447,6 +447,15 @@ export function ChatbotWidget({ sessionId, userId, language = 'fr', token, onLog
     scrollToBottom()
   }, [messages, scrollToBottom])
 
+  // Ouverture du chat (y compris apres un message proactif) : toujours sur le dernier message
+  useEffect(() => {
+    if (!isOpen || isMinimized) return
+    const jump = () => messagesEndRef.current?.scrollIntoView({ behavior: 'auto', block: 'end' })
+    const t1 = setTimeout(jump, 60)
+    const t2 = setTimeout(jump, 400)
+    return () => { clearTimeout(t1); clearTimeout(t2) }
+  }, [isOpen, isMinimized, messages.length])
+
   useEffect(() => {
     const trackActivity = () => { lastActionRef.current = Date.now() }
     window.addEventListener('mousemove', trackActivity)
