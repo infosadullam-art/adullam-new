@@ -698,45 +698,6 @@ export default function EcomConnectPage() {
           </div>
         </section>
 
-        {/* ═══════════════ PREUVES DE LIVRAISON — carrousel horizontal ═══════════════ */}
-        <section className="py-14 lg:py-16 bg-background">
-          <div className="max-w-3xl mx-auto px-5">
-            <h2 className="anim-fade-up text-xl lg:text-2xl font-extrabold text-foreground text-center mb-2">
-              They have already received their parcel
-            </h2>
-            <p className="anim-fade-up text-sm text-muted-foreground text-center mb-9">
-              Real photos of orders delivered via Adullam
-            </p>
-          </div>
-
-          {/* Défilement automatique infini — pause au survol */}
-          <div className="anim-fade-in ec-marquee-viewport hide-scrollbar">
-            <div className="ec-marquee-track">
-              {MARQUEE_GROUPS.map((g) => (
-                <div className="ec-marquee-group" key={g} aria-hidden={g === 1}>
-                  {DELIVERY_PROOFS.map((src, i) => (
-                    <div
-                      key={`${g}-${src}`}
-                      className="ec-marquee-card flex-shrink-0 w-[200px] rounded-xl overflow-hidden shadow-xs bg-background"
-                    >
-                      <div className="relative w-full aspect-square">
-                        <Image
-                          src={src}
-                          alt={g === 0 ? `Proof of delivery ${i + 1}` : ""}
-                          fill
-                          className="object-cover"
-                          sizes="200px"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-
-        </section>
-
         {/* ═══════════════ SECTION 1 — POURQUOI ADULLAM ═══════════════ */}
         <section className="py-14 lg:py-16 bg-surface">
           <div className="max-w-3xl mx-auto px-5">
@@ -853,6 +814,45 @@ export default function EcomConnectPage() {
               ))}
             </div>
           </div>
+        </section>
+
+        {/* ═══════════════ PREUVES DE LIVRAISON — carrousel horizontal ═══════════════ */}
+        <section className="py-14 lg:py-16 bg-surface">
+          <div className="max-w-3xl mx-auto px-5">
+            <h2 className="anim-fade-up text-xl lg:text-2xl font-extrabold text-foreground text-center mb-2">
+              They have already received their parcel
+            </h2>
+            <p className="anim-fade-up text-sm text-muted-foreground text-center mb-9">
+              Real photos of orders delivered via Adullam
+            </p>
+          </div>
+
+          {/* Défilement automatique infini — pause au survol */}
+          <div className="anim-fade-in ec-marquee-viewport hide-scrollbar">
+            <div className="ec-marquee-track">
+              {MARQUEE_GROUPS.map((g) => (
+                <div className="ec-marquee-group" key={g} aria-hidden={g === 1}>
+                  {DELIVERY_PROOFS.map((src, i) => (
+                    <div
+                      key={`${g}-${src}`}
+                      className="ec-marquee-card flex-shrink-0 w-[200px] rounded-xl overflow-hidden shadow-xs bg-background"
+                    >
+                      <div className="relative w-full aspect-square">
+                        <Image
+                          src={src}
+                          alt={g === 0 ? `Proof of delivery ${i + 1}` : ""}
+                          fill
+                          className="object-cover"
+                          sizes="200px"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
         </section>
 
         {/* ═══════════════ SECTION 4 — LES GARANTIES ═══════════════ */}
