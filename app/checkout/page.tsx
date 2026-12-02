@@ -346,7 +346,20 @@ export default function CheckoutPage() {
 
   // États pour les coupons
   const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
-  const [discountAmount, setDiscountAmount] = useState(0);
+  const [discountState, setDiscountAmount] = useState(0);
+  // Remise recalculee quand le total change (meme formule que le serveur) ; autres types de coupon : valeur validee a la saisie
+  const discountAmount = (() => {
+    const c = appliedCoupon;
+    if (!c || !(grandTotalUSD > 0)) return discountState;
+    const val = Number(c.value);
+    if (!Number.isFinite(val)) return discountState;
+    let d: number;
+    if (c.type === "PERCENTAGE" && c.applicableTo !== "SPECIFIC_PRODUCTS") d = Math.round(grandTotalUSD * val) / 100;
+    else if (c.type === "FIXED_AMOUNT") d = Math.min(val, grandTotalUSD);
+    else return discountState;
+    if (c.maxDiscount) d = Math.min(d, Number(c.maxDiscount));
+    return Math.max(0, Math.min(d, grandTotalUSD - 0.5));
+  })();
   const finalTotal = Math.max(0, grandTotalUSD - discountAmount);
 
   // Adresses
@@ -445,8 +458,39 @@ export default function CheckoutPage() {
   // ============================================================
   const hasCreatedOrderRef = useRef(false);
 
+  const createdSigRef = useRef<string>("");
+  const creatingOrderRef = useRef(false);
+  const [orderSyncedSig, setOrderSyncedSig] = useState<string>("");
+  // Signature de ce qui compose la commande : si elle change apres la creation (livraison recalculee, quantite, pays),
+  // la commande en base n'est plus la bonne et doit etre recreee avant le paiement.
+  const orderSig = JSON.stringify([userCountry, currency, cart.map((i: any) => [i.variantKey || i.id, i.quantity, i.price, i.shippingMode, i.shippingCostUSD, i.portePorteCostUSD])]);
+  const orderStale = step === 3 && orderSyncedSig !== orderSig;
+
   const createOrderIfNeeded = async (): Promise<string | null> => {
-    if (hasCreatedOrderRef.current && lastOrderRef) return lastOrderRef;
+    if (hasCreatedOrderRef.current && lastOrderRef && createdSigRef.current === orderSig) return lastOrderRef;
+    if (creatingOrderRef.current) return null;
+    creatingOrderRef.current = true;
+    const sigAtStart = orderSig;
+    try {
+      const id = await createOrderRaw();
+      if (id) { createdSigRef.current = sigAtStart; setOrderSyncedSig(sigAtStart); }
+      return id;
+    } finally {
+      creatingOrderRef.current = false;
+    }
+  };
+
+  // A l'etape paiement : si le panier change (ex. estimation de livraison qui arrive), la commande est recreee a jour
+  useEffect(() => {
+    if (step !== 3 || !user || cart.length === 0) return;
+    if (orderSyncedSig === orderSig) return;
+    const timer = setTimeout(() => { void createOrderIfNeeded(); }, 700);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [orderSig, step, orderSyncedSig]);
+
+  const createOrderRaw = async (): Promise<string | null> => {
+    // (reutilisation de la commande geree par la signature ci-dessus)
     void import("@/lib/app-track").then((m) => m.trackSite("checkout_start")).catch(() => {})
 
     try {
@@ -1368,9 +1412,9 @@ export default function CheckoutPage() {
                           couponCode={appliedCoupon?.code}
                           couponDiscount={discountAmount}
                           onError={handlePaymentError}
-                          beforePayment={validateMOQBeforePayment}
+                          beforePayment={() => (orderStale ? false : validateMOQBeforePayment())}
                         >
-                          {t("pay", { price: formatPrice(finalTotal) })}
+                          {orderStale ? "…" : t("pay", { price: formatPrice(finalTotal) })}
                         </PaymentButton>
                       </div>
                     </div>
@@ -1773,9 +1817,9 @@ export default function CheckoutPage() {
                           couponCode={appliedCoupon?.code}
                           couponDiscount={discountAmount}
                           onError={handlePaymentError}
-                          beforePayment={validateMOQBeforePayment}
+                          beforePayment={() => (orderStale ? false : validateMOQBeforePayment())}
                         >
-                          {t("pay", { price: formatPrice(finalTotal) })}
+                          {orderStale ? "…" : t("pay", { price: formatPrice(finalTotal) })}
                         </PaymentButton>
                       </div>
                     </div>
