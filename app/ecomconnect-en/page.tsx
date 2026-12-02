@@ -816,6 +816,31 @@ export default function EcomConnectPage() {
           </div>
         </section>
 
+        {/* ═══════════════ SECTION 4 — LES GARANTIES ═══════════════ */}
+        <section className="py-14 lg:py-16 bg-brand">
+          <div className="max-w-3xl mx-auto px-5">
+            <h2 className="anim-fade-up text-xl lg:text-2xl font-extrabold text-white text-center mb-9">
+              Your purchases are protected
+            </h2>
+
+            <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-1 sm:grid sm:grid-cols-3 sm:overflow-visible">
+              {GARANTIES.map(({ icon: Icon, titre, texte }, i) => (
+                <div
+                  key={titre}
+                  className="ec-glass anim-fade-up flex-shrink-0 w-[250px] sm:w-auto snap-center rounded-2xl bg-white/10 p-6 text-center"
+                  style={{ animationDelay: `${i * 100}ms` }}
+                >
+                  <div className="ec-glass-icon flex items-center justify-center w-12 h-12 rounded-full bg-white/15 mx-auto mb-4">
+                    <Icon className="w-6 h-6 text-white" />
+                  </div>
+                  <p className="text-sm font-bold text-white mb-2">{titre}</p>
+                  <p className="text-xs text-white/70 leading-relaxed">{texte}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ═══════════════ PREUVES DE LIVRAISON — carrousel horizontal ═══════════════ */}
         <section className="py-14 lg:py-16 bg-surface">
           <div className="max-w-3xl mx-auto px-5">
@@ -853,31 +878,6 @@ export default function EcomConnectPage() {
             </div>
           </div>
 
-        </section>
-
-        {/* ═══════════════ SECTION 4 — LES GARANTIES ═══════════════ */}
-        <section className="py-14 lg:py-16 bg-brand">
-          <div className="max-w-3xl mx-auto px-5">
-            <h2 className="anim-fade-up text-xl lg:text-2xl font-extrabold text-white text-center mb-9">
-              Your purchases are protected
-            </h2>
-
-            <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-1 sm:grid sm:grid-cols-3 sm:overflow-visible">
-              {GARANTIES.map(({ icon: Icon, titre, texte }, i) => (
-                <div
-                  key={titre}
-                  className="ec-glass anim-fade-up flex-shrink-0 w-[250px] sm:w-auto snap-center rounded-2xl bg-white/10 p-6 text-center"
-                  style={{ animationDelay: `${i * 100}ms` }}
-                >
-                  <div className="ec-glass-icon flex items-center justify-center w-12 h-12 rounded-full bg-white/15 mx-auto mb-4">
-                    <Icon className="w-6 h-6 text-white" />
-                  </div>
-                  <p className="text-sm font-bold text-white mb-2">{titre}</p>
-                  <p className="text-xs text-white/70 leading-relaxed">{texte}</p>
-                </div>
-              ))}
-            </div>
-          </div>
         </section>
 
         {/* ═══════════════ SECTION 7 — CTA FINAL ═══════════════ */}
