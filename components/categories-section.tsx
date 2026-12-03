@@ -1,4 +1,5 @@
 "use client"
+import { NoelOrnament } from "@/components/noel"
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
@@ -128,7 +129,7 @@ export function CategoriesSection() {
     <div className="hidden lg:block bg-gray-50/80 rounded-2xl border border-gray-100 p-6">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-xl font-semibold text-gray-900 tracking-tight">Catégories populaires</h2>
+          <h2 className="text-xl font-semibold text-gray-900 tracking-tight">Catégories populaires<NoelOrnament kind="gifts" /></h2>
           <p className="text-sm text-gray-500 mt-1">Découvrez nos sélections par catégorie</p>
         </div>
         <Link href="/categorie" className="inline-flex items-center gap-1.5 text-sm text-gray-600 hover:text-gray-900 bg-white hover:bg-gray-50 px-4 py-2 rounded-lg transition-colors">

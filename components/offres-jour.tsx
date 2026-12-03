@@ -1,4 +1,5 @@
 "use client"
+import { NoelOrnament } from "@/components/noel"
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
@@ -272,7 +273,7 @@ export function ModeSection() {
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-amber-500" />
-            <h2 className="text-base font-semibold text-gray-900">Mode tendance</h2>
+            <h2 className="text-base font-semibold text-gray-900">Mode tendance<NoelOrnament kind="gifts" /></h2>
           </div>
           <Link href="/mode" className="text-xs text-gray-500 hover:text-gray-900 flex items-center gap-1">
             Voir toute la mode

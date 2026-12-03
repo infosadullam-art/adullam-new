@@ -1,4 +1,5 @@
 "use client"
+import { NoelOrnament } from "@/components/noel"
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
@@ -344,7 +345,7 @@ export function DealCountdown() {
               <IconBolt className="h-6 w-6 text-accent" />
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-xl font-black tracking-[-0.03em] text-foreground">{t("flashSale")}</h2>
+                  <h2 className="text-xl font-black tracking-[-0.03em] text-foreground">{t("flashSale")}<NoelOrnament kind="sleigh" /></h2>
                   <ShineTag>
                     <IconFlame className="h-3 w-3" />
                     {t("limited")}

@@ -1,3 +1,4 @@
+import { NoelOrnament } from "@/components/noel"
 import { ProductCard } from "@/components/product-card"
 
 export function RecommendedProducts() {
@@ -42,7 +43,7 @@ export function RecommendedProducts() {
 
   return (
     <section className="mt-12 pt-8 border-t">
-      <h2 className="text-2xl font-bold text-foreground mb-6">Vous pourriez aussi aimer</h2>
+      <h2 className="text-2xl font-bold text-foreground mb-6">Vous pourriez aussi aimer<NoelOrnament kind="gifts" /></h2>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 lg:gap-4">
         {products.map((product) => (
           <ProductCard key={product.id} {...product} />

@@ -1,4 +1,5 @@
 "use client"
+import { NoelOrnament } from "@/components/noel"
 
 import { useState, useEffect } from "react"
 import { ChevronRight, Star } from "lucide-react"
@@ -127,7 +128,7 @@ export default function DealsSection() {
       {/* First row */}
       <div className="mb-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base font-bold text-[#8B1538] uppercase">Offres du jour</h2>
+          <h2 className="text-base font-bold text-[#8B1538] uppercase">Offres du jour<NoelOrnament kind="sleigh" /></h2>
           <button className="flex items-center gap-1 px-3 py-1.5 bg-primary text-white text-xs rounded-md font-medium">
             {formatTime(countdown)}
             <ChevronRight className="w-4 h-4" />
@@ -143,7 +144,7 @@ export default function DealsSection() {
 
       {/* Second row */}
       <div>
-        <h2 className="text-base font-bold text-[#8B1538] uppercase mb-4">Offres du jour</h2>
+        <h2 className="text-base font-bold text-[#8B1538] uppercase mb-4">Offres du jour<NoelOrnament kind="sleigh" /></h2>
 
         <div className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-3">
           {dealsRow2.map((product) => (
