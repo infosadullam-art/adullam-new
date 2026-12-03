@@ -665,3 +665,30 @@
 
 /* Champ de recherche des headers : pas de croix native */
 input[type="search"]::-webkit-search-cancel-button { display: none; -webkit-appearance: none; }
+
+/* ===== Noel (fin d'annee) : voir components/noel.tsx ===== */
+.noel-hat { position: absolute; display: block; pointer-events: none; transform: rotate(-11deg); transform-origin: 50% 100%; z-index: 2; }
+.noel-hat-art { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 100%; animation: noel-hop 6.5s infinite; }
+@keyframes noel-hop {
+  0%   { transform: translateY(0) scale(1, 1); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  5.2% { transform: translateY(-32%) scale(.9, 1.16); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  8%   { transform: translateY(0) scale(1.15, .82); animation-timing-function: ease-out; }
+  10.5% { transform: translateY(-9%) scale(.96, 1.07); animation-timing-function: ease-in-out; }
+  13%  { transform: translateY(0) scale(1.06, .94); animation-timing-function: ease-out; }
+  15%  { transform: translateY(-2.5%) scale(.99, 1.02); animation-timing-function: ease-in-out; }
+  17%, 100% { transform: translateY(0) scale(1, 1); }
+}
+.noel-snow { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+.noel-snow i { position: absolute; top: -10px; border-radius: 50%; background: var(--noel-flake, rgba(150, 175, 200, .55)); opacity: 0; animation: noel-fall linear infinite; will-change: transform; }
+.dark .noel-snow i { --noel-flake: rgba(255, 255, 255, .7); }
+@keyframes noel-fall {
+  0%   { transform: translate3d(0, -10px, 0); opacity: 0; }
+  8%   { opacity: .85; }
+  50%  { transform: translate3d(var(--noel-drift, 14px), 52vh, 0); }
+  90%  { opacity: .7; }
+  100% { transform: translate3d(calc(var(--noel-drift, 14px) * -1), 108vh, 0); opacity: 0; }
+}
+html.noel body { background-image: radial-gradient(900px 320px at 50% -140px, rgba(212, 55, 43, .07), transparent 70%); background-repeat: no-repeat; }
+html.noel.dark body { background-image: radial-gradient(900px 320px at 50% -140px, rgba(212, 55, 43, .16), transparent 70%); }
+@media (max-width: 640px) { .noel-snow i:nth-child(n+7) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .noel-hat-art { animation: none; } .noel-snow { display: none; } }

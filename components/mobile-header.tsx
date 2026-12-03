@@ -1,4 +1,5 @@
 "use client"
+import { NoelHat, NoelSnow } from "@/components/noel"
 import { PhotoSearchButton } from "@/components/PhotoSearchButton"
 
 import { useState, useEffect, useCallback, useRef } from "react"
@@ -294,9 +295,11 @@ export function MobileHeader() {
             {/* Logo — se réduit légèrement au scroll */}
             <button
               onClick={() => router.push("/")}
-              className="font-logo transition-transform duration-200 active:scale-95 focus:outline-none"
+              className="relative font-logo transition-transform duration-200 active:scale-95 focus:outline-none"
               aria-label={t("homeAria")}
             >
+              <NoelHat size={scrolled ? 17 : 20} />
+              <NoelSnow />
               <span
                 className="text-foreground"
                 style={{ fontSize: scrolled ? "17px" : "20px", transition: "font-size 0.25s ease", display: "inline" }}

@@ -1,4 +1,5 @@
 "use client"
+import { NoelHat, NoelSnow } from "@/components/noel"
 import { PhotoSearchButton } from "@/components/PhotoSearchButton"
 
 import { useState, useRef, useEffect } from "react"
@@ -386,13 +387,15 @@ export function Header() {
           >
             <div className="max-w-7xl mx-auto px-6 flex items-center gap-4">
               {/* Logo */}
-              <button onClick={() => router.push("/")} className="flex-shrink-0 transition-transform duration-200 hover:scale-[1.03] focus:outline-none">
+              <button onClick={() => router.push("/")} className="relative flex-shrink-0 transition-transform duration-200 hover:scale-[1.03] focus:outline-none">
                 <span
                   className="font-logo text-foreground transition-all duration-300"
                   style={{ fontSize: isHeaderCompact ? "18px" : "22px" }}
                 >
                   adul<span className="text-accent">.</span>lam
                 </span>
+                <NoelHat size={isHeaderCompact ? 18 : 22} />
+                <NoelSnow />
               </button>
 
               {/* Catégories */}
