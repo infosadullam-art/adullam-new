@@ -180,6 +180,9 @@ export function ChatbotWidget({ sessionId, userId, language = 'fr', token, onLog
   const [isOpen, setIsOpen] = useState(false)
   const [isMinimized, setIsMinimized] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
+  // Reference toujours a jour sur les messages (Adu : produits affiches)
+  const messagesRef = useRef(messages)
+  messagesRef.current = messages
   const [input, setInput] = useState('')
   const [isTyping, setIsTyping] = useState(false)
   const [hasUnread, setHasUnread] = useState(false)
@@ -1215,6 +1218,7 @@ export function ChatbotWidget({ sessionId, userId, language = 'fr', token, onLog
           token: token || null,
           country: country,
           product_from_page: pendingProductFromPageRef.current || null,
+          visible_products: (messagesRef.current.slice().reverse().find((m) => m.role === "assistant" && m.products && m.products.length > 0)?.products || []).slice(0, 12).map((p) => ({ id: p.id, title: p.title || p.name, price: p.price, image: p.image })),
         }),
       })
 
