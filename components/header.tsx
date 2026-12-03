@@ -392,9 +392,8 @@ export function Header() {
                   className="font-logo text-foreground transition-all duration-300"
                   style={{ fontSize: isHeaderCompact ? "18px" : "22px" }}
                 >
-                  adul<span className="text-accent">.</span>lam
+                  <NoelHat size={isHeaderCompact ? 18 : 22} />adul<span className="text-accent">.</span>lam
                 </span>
-                <NoelHat size={isHeaderCompact ? 18 : 22} />
                 <NoelSnow />
               </button>
 
