@@ -1,5 +1,5 @@
 "use client"
-import { NoelHat, NoelSnow } from "@/components/noel"
+import { NoelHat, NoelSnow, NoelEdgeStars } from "@/components/noel"
 import { PhotoSearchButton } from "@/components/PhotoSearchButton"
 
 import { useState, useEffect, useCallback, useRef } from "react"
@@ -395,7 +395,7 @@ export function MobileHeader() {
           </div>
 
           {/* Row 2 : Barre de recherche AVEC CARROUSEL VERTICAL */}
-          <form onSubmit={handleSearch} className="relative">
+          <form onSubmit={handleSearch} className="relative"><NoelEdgeStars />
                 <PhotoSearchButton className="absolute end-1.5 top-1/2 -translate-y-1/2 z-10" />
             <IconSearch
               className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none z-10 transition-colors duration-200"

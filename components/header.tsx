@@ -1,5 +1,5 @@
 "use client"
-import { NoelHat, NoelSnow } from "@/components/noel"
+import { NoelHat, NoelSnow, NoelEdgeStars } from "@/components/noel"
 import { PhotoSearchButton } from "@/components/PhotoSearchButton"
 
 import { useState, useRef, useEffect } from "react"
@@ -513,7 +513,7 @@ export function Header() {
               </div>
 
               {/* Search */}
-              <div className="flex-1 hidden lg:block relative">
+              <div className="flex-1 hidden lg:block relative"><NoelEdgeStars />
                 <IconSearch
                   className={`absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none transition-colors duration-200 z-10 ${
                     searchFocused ? "text-accent" : "text-muted-foreground"

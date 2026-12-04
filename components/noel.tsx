@@ -3,7 +3,7 @@
 // Theme de fin d'annee (1er decembre - 6 janvier) : chapeau elastique sur le logo + neige legere.
 // Pour le couper tout de suite : NOEL_FORCE = false ; pour le forcer : true.
 
-import { useEffect, useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom"
 import { usePathname } from "next/navigation"
 
@@ -61,6 +61,78 @@ export function NoelHat({ size = 20 }: { size?: number }) {
         </svg>
       </span>
     </span>
+  )
+}
+
+// Chapeau pose sur le bouton rond d'Adu (le bouton est en position fixe : le chapeau se place par rapport a lui). size = diametre du bouton.
+export function NoelAduHat({ size = 56 }: { size?: number }) {
+  const on = useNoel()
+  if (!on) return null
+  const u = (size * 0.62) / 50
+  const h0 = 42 * u
+  const w = 56 * u
+  const h = 46 * u
+  return (
+    <span aria-hidden="true" style={{ position: "absolute", display: "block", pointerEvents: "none", lineHeight: 0, zIndex: 3, left: size * 0.08 - 3 * u, top: -(0.93 * h0 - size * 0.17) - 2 * u, width: w, height: h, transform: "rotate(-12deg)", transformOrigin: "50% 100%" }}>
+      <svg className="nl-hat-art" viewBox="-3 -2 56 46" width={w} height={h} style={{ display: "block", width: w, height: h, maxWidth: "none", overflow: "visible" }}>
+        <path d="M7.5 31 C8.5 18 17 7.5 30 6.4 C36.5 5.9 41.5 9 43.2 14.4 C44.6 18.8 44.2 25 43.4 31 Z" fill="#D93A2E" />
+        <path d="M7.5 31 C8.5 18 17 7.5 30 6.4 C24 12 21 21 21.5 31 Z" fill="#B82A20" opacity="0.55" />
+        <path d="M33 9.2 C38 10 41.2 13 42.3 17.2" stroke="#F06A5C" strokeWidth="1.6" fill="none" strokeLinecap="round" opacity="0.8" />
+        <rect x="3" y="28.5" width="44" height="10.5" rx="5.25" fill="#FFFFFF" stroke="#DDE4EA" strokeWidth="0.9" />
+        <circle cx="44.5" cy="12.5" r="5.4" fill="#FFFFFF" stroke="#DDE4EA" strokeWidth="0.9" />
+      </svg>
+    </span>
+  )
+}
+
+// Etoiles qui scintillent sur le contour d'une barre de recherche (une a la fois, sobre). Se place comme enfant du conteneur "relative" de l'input
+// et se cale toute seule sur l'input (position, taille, rayon des coins).
+const EDGE_ORDER = [0, 3, 6, 1, 4, 7, 2, 5]
+function edgePoints(w: number, h: number, r0: number) {
+  const r = Math.max(0.1, Math.min(r0, h / 2))
+  const L = Math.max(0, w - 2 * r)
+  const P = 2 * L + 2 * Math.PI * r
+  return EDGE_ORDER.map((_, s) => {
+    let d = (P * (s + 0.5)) / 8
+    if (d < L) return { x: r + d, y: 0.5 }
+    d -= L
+    if (d < Math.PI * r) { const a = -Math.PI / 2 + d / r; return { x: w - r + r * Math.cos(a), y: r + r * Math.sin(a) } }
+    d -= Math.PI * r
+    if (d < L) return { x: w - r - d, y: h - 0.5 }
+    d -= L
+    const a = Math.PI / 2 + d / r
+    return { x: r + r * Math.cos(a), y: r + r * Math.sin(a) }
+  })
+}
+export function NoelEdgeStars() {
+  const on = useNoel()
+  const ref = useRef<HTMLDivElement>(null)
+  const [g, setG] = useState<{ l: number; t: number; w: number; h: number; r: number } | null>(null)
+  useEffect(() => {
+    if (!on) return
+    const host = ref.current?.parentElement
+    const input = host ? (host.querySelector("input") as HTMLElement | null) : null
+    if (!input) return
+    const measure = () => {
+      const w = input.offsetWidth, h = input.offsetHeight
+      if (!w || !h) { setG(null); return }
+      const br = parseFloat(getComputedStyle(input).borderTopLeftRadius) || 0
+      setG({ l: input.offsetLeft, t: input.offsetTop, w, h, r: br })
+    }
+    measure()
+    if (typeof ResizeObserver === "undefined") return
+    const ro = new ResizeObserver(measure)
+    ro.observe(input)
+    return () => ro.disconnect()
+  }, [on])
+  if (!on) return null
+  const pts = g ? edgePoints(g.w, g.h, g.r) : []
+  return (
+    <div ref={ref} aria-hidden="true" className="nl-edge" style={g ? { left: g.l, top: g.t, width: g.w, height: g.h } : { display: "none" }}>
+      {pts.map((p, s) => (
+        <i key={s} style={{ left: p.x, top: p.y, animationDelay: EDGE_ORDER.indexOf(s) * 0.7 + "s" }} />
+      ))}
+    </div>
   )
 }
 
@@ -153,6 +225,11 @@ html.noel.dark body { background-image: radial-gradient(900px 320px at 50% -140p
 .nl-trace-on svg * { stroke-dasharray: 0.01 7.4; }
 @media (prefers-reduced-motion: reduce) { .nl-trace { display: none !important; } }
 .nl-snow { contain: strict; }
+.nl-edge { position: absolute; pointer-events: none; z-index: 11; }
+.nl-edge i { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #E3A71B; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: 0; animation: nl-edgetw 5.6s ease-in-out infinite; }
+.dark .nl-edge i { background: #F7D06B; }
+@keyframes nl-edgetw { 0% { opacity: 0; transform: scale(.3) rotate(0); } 7% { opacity: 1; transform: scale(1) rotate(22deg); } 14%, 100% { opacity: 0; transform: scale(.4) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) { .nl-edge { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .nl-sleigh, .nl-bob, .nl-lamp, .nl-trail b, .nl-g, .nl-bow, .nl-glint, .nl-sp, .nl-bulb::after { animation: none !important; } }
 
 @media (prefers-reduced-motion: reduce) { .nl-hat-art { animation: none; } .nl-snow { display: none; } }

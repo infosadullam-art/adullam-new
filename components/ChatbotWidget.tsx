@@ -16,6 +16,7 @@
 //    (Redis, TTL calé sur expires_at) est l'unique source de vérité, plus
 //    besoin de localStorage. Le coupon survit désormais à un F5.
 
+import { NoelAduHat } from "./noel"
 import { ChatPhotoButton } from "@/components/ChatPhotoButton"
 import { useState, useEffect, useRef, useCallback } from "react"
 import { useRouter } from "next/navigation"
@@ -1865,7 +1866,7 @@ export function ChatbotWidget({ sessionId, userId, language = 'fr', token, onLog
             fontSize: buttonFontSize,
           }}
         >
-          <BotIcon size={isMobile ? 24 : 28} />
+          <NoelAduHat size={buttonSize} /><BotIcon size={isMobile ? 24 : 28} />
           {hasUnread && (
             <span style={{
               position: 'absolute',
