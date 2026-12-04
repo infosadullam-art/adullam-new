@@ -24,6 +24,12 @@ function useNoel(): boolean {
     const active = NOEL_FORCE ?? isNoelPeriod()
     setOn(active)
     if (!active) return
+    if (!document.getElementById("nl-css")) {
+      const st = document.createElement("style")
+      st.id = "nl-css"
+      st.textContent = NOEL_CSS
+      document.head.appendChild(st)
+    }
     noelUsers++
     document.documentElement.classList.add("noel")
     return () => {
@@ -43,7 +49,7 @@ export function NoelHat({ size = 20 }: { size?: number }) {
   const h = (w * 42) / 50
   return (
     <span aria-hidden="true" style={{ display: "inline-block", position: "relative", width: 0, height: 0, verticalAlign: "baseline", pointerEvents: "none", lineHeight: 0 }}>
-      <NoelStyle />
+      
       <span style={{ position: "absolute", display: "block", left: -size * 0.15, bottom: size * 0.28, width: w, height: h, transform: "rotate(-8deg)", transformOrigin: "50% 100%", zIndex: 2, lineHeight: 0 }}>
         <svg className="nl-hat-art" viewBox="0 0 50 42" width={w} height={h} style={{ display: "block", width: w, height: h, maxWidth: "none", overflow: "visible" }}>
           <path d="M7.5 31 C8.5 18 17 7.5 30 6.4 C36.5 5.9 41.5 9 43.2 14.4 C44.6 18.8 44.2 25 43.4 31 Z" fill="#D93A2E" />
@@ -83,7 +89,7 @@ html.noel.dark body { background-image: radial-gradient(900px 320px at 50% -140p
 .nl-orn { display: inline-block; vertical-align: middle; margin-left: .55em; position: relative; line-height: 0; pointer-events: none; text-transform: none; }
 .nl-orn svg { display: block; width: auto; overflow: visible; }
 .nl-orn-sleigh svg { height: 1.7em; }
-.nl-orn-gifts svg { height: 1.6em; }
+.nl-orn-gifts svg { height: 1.6em; animation: nl-gbob 5s ease-in-out infinite; }
 .nl-sleigh { animation: nl-fly 9s infinite; transform-origin: 20% 100%; }
 @keyframes nl-fly {
   0%, 52% { transform: translate(0, 0) rotate(0); opacity: 1; }
@@ -101,10 +107,10 @@ html.noel.dark body { background-image: radial-gradient(900px 320px at 50% -140p
 .nl-trail b { position: absolute; left: 35%; bottom: 25%; width: 3px; height: 3px; border-radius: 50%; background: #F7D06B; box-shadow: 0 0 6px #F7D06B; opacity: 0; animation: nl-trailk 9s infinite; }
 .nl-trail b:nth-child(2) { animation-delay: .12s; } .nl-trail b:nth-child(3) { animation-delay: .24s; }
 @keyframes nl-trailk { 0%, 58% { opacity: 0; transform: translate(0, 0); } 64% { opacity: 1; } 80% { opacity: 0; transform: translate(48px, -26px); } 100% { opacity: 0; } }
-.nl-g { animation: nl-gbob 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.nl-g { animation: none; transform-box: fill-box; transform-origin: 50% 100%; }
 .nl-g2 { animation-delay: -1.6s; } .nl-g3 { animation-delay: -3.2s; }
 @keyframes nl-gbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
-.nl-bow { transform-box: fill-box; transform-origin: 50% 100%; animation: nl-sway 4s ease-in-out infinite; }
+.nl-bow { transform-box: fill-box; transform-origin: 50% 100%; animation: none; }
 @keyframes nl-sway { 50% { transform: rotate(2.5deg) scale(1.02); } }
 .nl-glint { opacity: 0; animation: nl-glintk 6s infinite; }
 @keyframes nl-glintk { 0%, 70% { opacity: 0; transform: translateX(-30px); } 78% { opacity: .5; } 90%, 100% { opacity: 0; transform: translateX(60px); } }
@@ -114,14 +120,14 @@ html.noel.dark body { background-image: radial-gradient(900px 320px at 50% -140p
 .nl-wire { position: absolute; top: 0; left: 0; width: 100%; height: 16px; overflow: visible; }
 .nl-wire path { fill: none; stroke: rgba(90, 100, 110, .5); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .dark .nl-wire path { stroke: rgba(200, 210, 220, .35); }
-.nl-bulb { position: absolute; width: 6px; height: 8px; margin-left: -3px; border-radius: 50% 50% 45% 45%; background: var(--c); opacity: .3; filter: saturate(.45); transition: opacity .7s ease calc(var(--k) * 80ms), box-shadow .7s ease calc(var(--k) * 80ms), filter .7s ease calc(var(--k) * 80ms); }
-.dark .nl-bulb { opacity: 1; filter: none; box-shadow: 0 0 7px 2px var(--c); }
+.nl-bulb { position: absolute; width: 6px; height: 8px; margin-left: -3px; border-radius: 50% 50% 45% 45%; background: var(--c); opacity: .3; transition: opacity .7s ease calc(var(--k) * 80ms), box-shadow .7s ease calc(var(--k) * 80ms); }
+.dark .nl-bulb { opacity: 1; box-shadow: 0 0 7px 2px var(--c); }
 .nl-bulb::after { content: ""; position: absolute; left: 1px; right: 2px; top: 1px; height: 3px; border-radius: 50%; background: rgba(255, 255, 255, .75); opacity: 0; }
 .dark .nl-bulb::after { animation: nl-bulbtw 3.2s ease-in-out infinite; animation-delay: calc(var(--k) * -.37s); }
 @keyframes nl-bulbtw { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
 
-.nl-nb { position: absolute; width: 5px; height: 7px; margin-left: -2.5px; border-radius: 50% 50% 45% 45%; background: var(--c); opacity: .3; filter: saturate(.45); transition: opacity .7s ease calc(var(--k) * 80ms), filter .7s ease calc(var(--k) * 80ms); }
-.dark .nl-nb { opacity: .5; filter: none; animation: nl-nbwave 8s ease-in-out infinite; animation-delay: calc(var(--k) * .4s); }
+.nl-nb { position: absolute; width: 5px; height: 7px; margin-left: -2.5px; border-radius: 50% 50% 45% 45%; background: var(--c); opacity: .3; transition: opacity .7s ease calc(var(--k) * 80ms); }
+.dark .nl-nb { opacity: .5; animation: nl-nbwave 8s ease-in-out infinite; animation-delay: calc(var(--k) * .4s); }
 @keyframes nl-nbwave { 0% { opacity: .5; box-shadow: 0 0 0 0 var(--c); } 7% { opacity: 1; box-shadow: 0 0 8px 3px var(--c); } 17% { opacity: .5; box-shadow: 0 0 2px 0 var(--c); } 100% { opacity: .5; box-shadow: 0 0 0 0 var(--c); } }
 @media (prefers-reduced-motion: reduce) { .dark .nl-nb { animation: none; } }
 
@@ -133,26 +139,25 @@ html.noel.dark body { background-image: radial-gradient(900px 320px at 50% -140p
 @keyframes nl-ringon { 0% { opacity: 0; } 12% { opacity: 1; } 48% { opacity: 0; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .nl-ring { display: none !important; } }
 
-.nl-trace { position: absolute; inset: 0; pointer-events: none; display: none; opacity: 0; animation: nl-trwin 10s ease-in-out infinite; animation-delay: calc(var(--s) * 2s); }
+.nl-trace { position: absolute; inset: 0; pointer-events: none; display: none; opacity: 0; contain: layout style; animation: nl-trwin2 2.1s ease-in-out forwards; }
 .dark .nl-trace { display: block; }
 .nl-trace svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 2.5px rgba(247, 208, 107, .9)); }
 .nl-trace svg * { stroke: #F7D06B !important; stroke-width: 2.2 !important; stroke-linecap: round; stroke-dasharray: 0.01 5.2; animation: nl-trdrift 3.2s linear infinite, nl-trtw 1.9s ease-in-out infinite; }
 .nl-trace svg *:nth-child(2n) { animation-delay: -.9s, -.6s; }
 .nl-trace svg *:nth-child(3n) { animation-delay: -1.7s, -1.2s; }
 @keyframes nl-trwin { 0% { opacity: 0; } 3% { opacity: 1; } 18% { opacity: 1; } 22% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes nl-trwin2 { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes nl-trdrift { to { stroke-dashoffset: -5.21; } }
 @keyframes nl-trtw { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
 .nl-trace-on { animation: none; opacity: 1; }
 .nl-trace-on svg * { stroke-dasharray: 0.01 7.4; }
 @media (prefers-reduced-motion: reduce) { .nl-trace { display: none !important; } }
+.nl-snow { contain: strict; }
 @media (prefers-reduced-motion: reduce) { .nl-sleigh, .nl-bob, .nl-lamp, .nl-trail b, .nl-g, .nl-bow, .nl-glint, .nl-sp, .nl-bulb::after { animation: none !important; } }
 
 @media (prefers-reduced-motion: reduce) { .nl-hat-art { animation: none; } .nl-snow { display: none; } }
 `
 
-function NoelStyle() {
-  return <style dangerouslySetInnerHTML={{ __html: NOEL_CSS }} />
-}
 
 const FLAKES = [
   { x: 5, s: 3, d: 14, w: 0, dr: 14 }, { x: 15, s: 4, d: 18, w: 3, dr: 18 }, { x: 26, s: 3, d: 13, w: 7, dr: 12 },
@@ -174,7 +179,7 @@ const LIGHT_BULBS = Array.from({ length: 24 }, (_, i) => {
 function NoelLights() {
   return (
     <div aria-hidden="true" style={{ position: "fixed", top: 0, left: 0, right: 0, height: 16, pointerEvents: "none", zIndex: 9998 }}>
-      <NoelStyle />
+      
       <svg className="nl-wire" viewBox="0 0 600 16" preserveAspectRatio="none"><path d={LIGHT_PATH} /></svg>
       {LIGHT_BULBS.map((b, i) => (
         <span key={i} className="nl-bulb" style={{ left: b.x + "%", top: b.y, ["--c" as string]: b.c, ["--k" as string]: i }} />
@@ -199,7 +204,7 @@ export function NoelNavLights() {
   if (path && /^\/(checkout|payment|paiement|panier|cart)/.test(path)) return null
   return (
     <div aria-hidden="true" style={{ position: "absolute", top: -12, left: 0, right: 0, height: 14, pointerEvents: "none" }}>
-      <NoelStyle />
+      
       <svg className="nl-wire" viewBox="0 0 500 14" preserveAspectRatio="none" style={{ height: 14 }}><path d={NAV_PATH} /></svg>
       {NAV_BULBS.map((b, i) => (
         <span key={i} className="nl-nb" style={{ left: b.x + "%", top: b.y, ["--c" as string]: b.c, ["--k" as string]: i }} />
@@ -222,7 +227,7 @@ export function NoelIconRing({ slot, active }: { slot: number; active?: boolean 
   if (!on) return null
   return (
     <span aria-hidden="true" className={"nl-ring" + (active ? " nl-ring-on" : "")}>
-      <NoelStyle />
+      
       {RING_DOTS.map((d, j) => (
         <b key={j} style={{ ["--x" as string]: d.x + "px", ["--y" as string]: d.y + "px", ["--s" as string]: slot, ["--j" as string]: j }} />
       ))}
@@ -234,10 +239,18 @@ export function NoelIconRing({ slot, active }: { slot: number; active?: boolean 
 // Etoiles sur le trace meme de l'icone (mode sombre) : un bouton a la fois, le bouton actif scintille en continu
 export function NoelIconTrace({ slot, active, icon }: { slot: number; active?: boolean; icon: ReactNode }) {
   const on = useNoel()
-  if (!on) return null
+  const [turn, setTurn] = useState(false)
+  // Un seul bouton a la fois : chaque bouton ne monte son effet que pendant sa fenetre de 2 s (cycle de 10 s), le reste du temps rien n'est dessine
+  useEffect(() => {
+    if (!on || active) return
+    const check = () => setTurn(!document.hidden && Math.floor(Date.now() / 2000) % 5 === slot)
+    check()
+    const id = setInterval(check, 400)
+    return () => clearInterval(id)
+  }, [on, active, slot])
+  if (!on || (!active && !turn)) return null
   return (
-    <span aria-hidden="true" className={"nl-trace" + (active ? " nl-trace-on" : "")} style={{ ["--s" as string]: slot }}>
-      <NoelStyle />
+    <span aria-hidden="true" className={"nl-trace" + (active ? " nl-trace-on" : "")}>
       {icon}
     </span>
   )
@@ -248,7 +261,7 @@ export function NoelOrnament({ kind }: { kind: "sleigh" | "gifts" }) {
   if (!on) return null
   return (
     <span aria-hidden="true" className={"nl-orn nl-orn-" + kind}>
-      <NoelStyle />
+      
       {kind === "sleigh" ? (
         <>
           <span className="nl-trail"><b /><b /><b /></span>
@@ -343,7 +356,7 @@ export function NoelSnow() {
     <>
     <NoelLights />
     <div aria-hidden="true" className="nl-snow" style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, pointerEvents: "none", zIndex: 40, overflow: "hidden" }}>
-      <NoelStyle />
+      
       {FLAKES.map((f, i) => (
         <i key={i} style={{ left: f.x + "%", width: f.s, height: f.s, animationDuration: f.d + "s", animationDelay: f.w + "s", ["--noel-drift" as string]: f.dr + "px" }} />
       ))}
