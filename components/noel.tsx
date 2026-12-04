@@ -3,7 +3,7 @@
 // Theme de fin d'annee (1er decembre - 6 janvier) : chapeau elastique sur le logo + neige legere.
 // Pour le couper tout de suite : NOEL_FORCE = false ; pour le forcer : true.
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom"
 import { usePathname } from "next/navigation"
 
@@ -119,6 +119,32 @@ html.noel.dark body { background-image: radial-gradient(900px 320px at 50% -140p
 .nl-bulb::after { content: ""; position: absolute; left: 1px; right: 2px; top: 1px; height: 3px; border-radius: 50%; background: rgba(255, 255, 255, .75); opacity: 0; }
 .dark .nl-bulb::after { animation: nl-bulbtw 3.2s ease-in-out infinite; animation-delay: calc(var(--k) * -.37s); }
 @keyframes nl-bulbtw { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
+
+.nl-nb { position: absolute; width: 5px; height: 7px; margin-left: -2.5px; border-radius: 50% 50% 45% 45%; background: var(--c); opacity: .3; filter: saturate(.45); transition: opacity .7s ease calc(var(--k) * 80ms), filter .7s ease calc(var(--k) * 80ms); }
+.dark .nl-nb { opacity: .5; filter: none; animation: nl-nbwave 8s ease-in-out infinite; animation-delay: calc(var(--k) * .4s); }
+@keyframes nl-nbwave { 0% { opacity: .5; box-shadow: 0 0 0 0 var(--c); } 7% { opacity: 1; box-shadow: 0 0 8px 3px var(--c); } 17% { opacity: .5; box-shadow: 0 0 2px 0 var(--c); } 100% { opacity: .5; box-shadow: 0 0 0 0 var(--c); } }
+@media (prefers-reduced-motion: reduce) { .dark .nl-nb { animation: none; } }
+
+.nl-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; display: none; }
+.dark .nl-ring { display: block; }
+.nl-ring b { position: absolute; left: -1.5px; top: -1.5px; width: 3px; height: 3px; border-radius: 50%; background: #F7D06B; box-shadow: 0 0 6px 1px rgba(247, 208, 107, .85); opacity: 0; transform: translate(var(--x), var(--y)); animation: nl-ringk 10s ease-in-out infinite; animation-delay: calc(var(--s) * 2s + var(--j) * .17s); }
+@keyframes nl-ringk { 0% { opacity: 0; } 2% { opacity: 1; } 9% { opacity: 0; } 100% { opacity: 0; } }
+.nl-ring-on b { animation-name: nl-ringon; animation-duration: 3.2s; animation-delay: calc(var(--j) * .4s); }
+@keyframes nl-ringon { 0% { opacity: 0; } 12% { opacity: 1; } 48% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nl-ring { display: none !important; } }
+
+.nl-trace { position: absolute; inset: 0; pointer-events: none; display: none; opacity: 0; animation: nl-trwin 10s ease-in-out infinite; animation-delay: calc(var(--s) * 2s); }
+.dark .nl-trace { display: block; }
+.nl-trace svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 2.5px rgba(247, 208, 107, .9)); }
+.nl-trace svg * { stroke: #F7D06B !important; stroke-width: 2.2 !important; stroke-linecap: round; stroke-dasharray: 0.01 5.2; animation: nl-trdrift 3.2s linear infinite, nl-trtw 1.9s ease-in-out infinite; }
+.nl-trace svg *:nth-child(2n) { animation-delay: -.9s, -.6s; }
+.nl-trace svg *:nth-child(3n) { animation-delay: -1.7s, -1.2s; }
+@keyframes nl-trwin { 0% { opacity: 0; } 3% { opacity: 1; } 18% { opacity: 1; } 22% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes nl-trdrift { to { stroke-dashoffset: -5.21; } }
+@keyframes nl-trtw { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+.nl-trace-on { animation: none; opacity: 1; }
+.nl-trace-on svg * { stroke-dasharray: 0.01 7.4; }
+@media (prefers-reduced-motion: reduce) { .nl-trace { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .nl-sleigh, .nl-bob, .nl-lamp, .nl-trail b, .nl-g, .nl-bow, .nl-glint, .nl-sp, .nl-bulb::after { animation: none !important; } }
 
 @media (prefers-reduced-motion: reduce) { .nl-hat-art { animation: none; } .nl-snow { display: none; } }
@@ -154,6 +180,66 @@ function NoelLights() {
         <span key={i} className="nl-bulb" style={{ left: b.x + "%", top: b.y, ["--c" as string]: b.c, ["--k" as string]: i }} />
       ))}
     </div>
+  )
+}
+
+
+const NAV_PATH = "M0 1" + Array.from({ length: 5 }, (_, k) => " Q " + (k * 100 + 50) + " 9 " + (k * 100 + 100) + " 1").join("")
+const NAV_BULBS = Array.from({ length: 15 }, (_, i) => {
+  const k = Math.floor(i / 3)
+  const f = [0.2, 0.5, 0.8][i % 3]
+  return { x: ((k * 100 + 100 * f) / 500) * 100, y: 1 + 16 * f * (1 - f), c: LIGHT_COLORS[(i + 1) % 4] }
+})
+
+// Guirlande posee sur le bord haut de la barre du bas (mobile) : eteinte en clair, vague de lumiere lente en sombre
+export function NoelNavLights() {
+  const on = useNoel()
+  const path = usePathname()
+  if (!on) return null
+  if (path && /^\/(checkout|payment|paiement|panier|cart)/.test(path)) return null
+  return (
+    <div aria-hidden="true" style={{ position: "absolute", top: -12, left: 0, right: 0, height: 14, pointerEvents: "none" }}>
+      <NoelStyle />
+      <svg className="nl-wire" viewBox="0 0 500 14" preserveAspectRatio="none" style={{ height: 14 }}><path d={NAV_PATH} /></svg>
+      {NAV_BULBS.map((b, i) => (
+        <span key={i} className="nl-nb" style={{ left: b.x + "%", top: b.y, ["--c" as string]: b.c, ["--k" as string]: i }} />
+      ))}
+    </div>
+  )
+}
+
+
+const RING_DOTS = Array.from({ length: 8 }, (_, j) => {
+  const a = (j * 45 + 20) * (Math.PI / 180)
+  const rx = 14 + (j % 2) * 2.5
+  const ry = 11.5 + (j % 2) * 2
+  return { x: Math.round(Math.cos(a) * rx * 10) / 10, y: Math.round(Math.sin(a) * ry * 10) / 10 }
+})
+
+// Lucioles sur le contour d'une icone de la barre du bas : un bouton a la fois (mode sombre), le bouton actif scintille en continu
+export function NoelIconRing({ slot, active }: { slot: number; active?: boolean }) {
+  const on = useNoel()
+  if (!on) return null
+  return (
+    <span aria-hidden="true" className={"nl-ring" + (active ? " nl-ring-on" : "")}>
+      <NoelStyle />
+      {RING_DOTS.map((d, j) => (
+        <b key={j} style={{ ["--x" as string]: d.x + "px", ["--y" as string]: d.y + "px", ["--s" as string]: slot, ["--j" as string]: j }} />
+      ))}
+    </span>
+  )
+}
+
+
+// Etoiles sur le trace meme de l'icone (mode sombre) : un bouton a la fois, le bouton actif scintille en continu
+export function NoelIconTrace({ slot, active, icon }: { slot: number; active?: boolean; icon: ReactNode }) {
+  const on = useNoel()
+  if (!on) return null
+  return (
+    <span aria-hidden="true" className={"nl-trace" + (active ? " nl-trace-on" : "")} style={{ ["--s" as string]: slot }}>
+      <NoelStyle />
+      {icon}
+    </span>
   )
 }
 

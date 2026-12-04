@@ -1,4 +1,5 @@
 "use client"
+import { NoelIconTrace } from "@/components/noel"
 
 import { usePathname, useRouter } from "next/navigation"
 import { useState, useEffect } from "react"
@@ -146,7 +147,7 @@ export default function MobileNav() {
                 />
 
                 {/* Icône */}
-                <div className="relative">
+                <div className="relative"><NoelIconTrace slot={navItems.indexOf(item)} active={isActive} icon={<Icon className="w-5 h-5" strokeWidth={isActive ? 2 : 1.6} />} />
                   <Icon
                     className="w-5 h-5 transition-colors duration-150"
                     strokeWidth={isActive ? 2 : 1.6}
