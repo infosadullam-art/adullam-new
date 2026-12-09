@@ -145,11 +145,11 @@ export function CouponInput({
                   color: isDark ? '#86EFAC' : '#16A34A',
                 }}
               >
-                {appliedCoupon.type === 'PERCENTAGE' ? `${appliedCoupon.value}%` : t("fixedBadge")}
+                {appliedCoupon.type === 'PERCENTAGE' ? `${appliedCoupon.value}%` : appliedCoupon.type === 'FREE_SHIPPING' ? 'Transit' : t("fixedBadge")}
               </span>
             </div>
             <p className={`text-xs ${isDark ? 'text-green-300/70' : 'text-green-600'}`}>
-              {appliedCoupon.discountDescription || (appliedCoupon.type === 'PERCENTAGE' 
+              {appliedCoupon.type === 'FREE_SHIPPING' ? ((typeof document !== 'undefined' && document.documentElement.lang.startsWith('en')) ? 'Transit fees to be paid after you receive your order' : 'Frais de transit à payer après réception de la commande') : appliedCoupon.discountDescription || (appliedCoupon.type === 'PERCENTAGE' 
                 ? t("percentOff", { value: appliedCoupon.value }) 
                 : t("amountOff", { price: formatPrice(appliedCoupon.value) }))}
             </p>

@@ -356,11 +356,15 @@ export default function CheckoutPage() {
     let d: number;
     if (c.type === "PERCENTAGE" && c.applicableTo !== "SPECIFIC_PRODUCTS") d = Math.round(grandTotalUSD * val) / 100;
     else if (c.type === "FIXED_AMOUNT") d = Math.min(val, grandTotalUSD);
+    else if (c.type === "FREE_SHIPPING") d = (totalShippingUSD || 0) + (totalPortePorteUSD || 0);
     else return discountState;
     if (c.maxDiscount) d = Math.min(d, Number(c.maxDiscount));
     return Math.max(0, Math.min(d, grandTotalUSD - 0.5));
   })();
   const finalTotal = Math.max(0, grandTotalUSD - discountAmount);
+  const isTransit = appliedCoupon?.type === "FREE_SHIPPING";
+  const transitEn = typeof document !== "undefined" && document.documentElement.lang.startsWith("en");
+  const transitLabel = transitEn ? "To pay now" : "À payer maintenant";
 
   // Adresses
   const [addresses, setAddresses] = useState<any[]>([]);
@@ -1377,19 +1381,20 @@ export default function CheckoutPage() {
                             <span className="text-muted-foreground">{t("doorToDoor")}</span>
                             <span className="text-foreground">{formatPrice(totalPortePorteUSD)}</span>
                           </div>
-                          {discountAmount > 0 && (
+                          {discountAmount > 0 && !isTransit && (
                             <div className="flex justify-between text-green-600">
                               <span>{t("discount")}</span>
                               <span>- {formatPrice(discountAmount)}</span>
                             </div>
                           )}
                           <div className={`border-t pt-1.5 mt-1.5 flex justify-between font-medium border-border`}>
-                            <span className="text-foreground">{t("total")}</span>
+                            <span className="text-foreground">{isTransit ? transitLabel : t("total")}</span>
                             <span style={{ color: 'var(--accent)' }}>{formatPrice(finalTotal)}</span>
                           </div>
                         </div>
                       </div>
 
+                      {isTransit && (<div className="rounded-xl border p-3 text-sm" style={{ borderColor: '#F59E0B', background: 'rgba(245,158,11,0.10)' }}><div className="font-semibold text-foreground">{transitEn ? "Transit fees: " : "Frais de transit : "}{formatPrice(discountAmount)}</div><div className="text-xs text-muted-foreground mt-1">{transitEn ? "Not included in this payment. To be paid after you receive your order." : "Non inclus dans ce paiement. À régler après la réception de votre commande."}</div></div>)}
                       <CouponInput
                         onApply={handleApplyCoupon}
                         onRemove={handleRemoveCoupon}
@@ -1493,14 +1498,14 @@ export default function CheckoutPage() {
                     <span className="text-muted-foreground">{t("doorToDoor")}</span>
                     <span className={`font-medium text-foreground`}>{formatPrice(totalPortePorteUSD)}</span>
                   </div>
-                  {discountAmount > 0 && (
+                  {discountAmount > 0 && !isTransit && (
                     <div className="flex justify-between text-xs text-green-600">
                       <span>{t("discount")}</span>
                       <span>- {formatPrice(discountAmount)}</span>
                     </div>
                   )}
                   <div className={`flex justify-between text-xs font-medium pt-1.5 border-t border-border`}>
-                    <span className="text-foreground">{t("total")}</span>
+                    <span className="text-foreground">{isTransit ? transitLabel : t("total")}</span>
                     <span style={{ color: 'var(--accent)' }}>{formatPrice(finalTotal)}</span>
                   </div>
                 </div>
@@ -1787,19 +1792,20 @@ export default function CheckoutPage() {
                             <span className="text-muted-foreground">{t("doorToDoor")}</span>
                             <span className="text-foreground">{formatPrice(totalPortePorteUSD)}</span>
                           </div>
-                          {discountAmount > 0 && (
+                          {discountAmount > 0 && !isTransit && (
                             <div className="flex justify-between text-xs text-green-600">
                               <span>{t("discount")}</span>
                               <span>- {formatPrice(discountAmount)}</span>
                             </div>
                           )}
                           <div className={`flex justify-between font-bold pt-1 border-t border-border`}>
-                            <span className="text-foreground">{t("total")}</span>
+                            <span className="text-foreground">{isTransit ? transitLabel : t("total")}</span>
                             <span style={{ color: 'var(--accent)' }}>{formatPrice(finalTotal)}</span>
                           </div>
                         </div>
                       </div>
 
+                      {isTransit && (<div className="rounded-xl border p-3 text-sm" style={{ borderColor: '#F59E0B', background: 'rgba(245,158,11,0.10)' }}><div className="font-semibold text-foreground">{transitEn ? "Transit fees: " : "Frais de transit : "}{formatPrice(discountAmount)}</div><div className="text-xs text-muted-foreground mt-1">{transitEn ? "Not included in this payment. To be paid after you receive your order." : "Non inclus dans ce paiement. À régler après la réception de votre commande."}</div></div>)}
                       <CouponInput
                         onApply={handleApplyCoupon}
                         onRemove={handleRemoveCoupon}
