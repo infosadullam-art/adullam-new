@@ -124,11 +124,7 @@ function AdminLoginContent() {
             </Button>
           </div>
 
-          <div className="mt-4 text-center text-sm text-muted-foreground">
-            <p>Identifiants par défaut :</p>
-            <p className="font-mono text-xs">admin@adullam.com / Admin123!</p>
-          </div>
-        </CardContent>
+</CardContent>
       </Card>
     </div>
   )
